@@ -9,12 +9,20 @@ import {
 import SearchIcon from "@mui/icons-material/Search";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import PersonIcon from "@mui/icons-material/Person";
-import { useAuthStore } from './../Store/useAuthStore';
+import { useAuthStore } from "./../Store/useAuthStore";
+import { useThemeStore } from "../Store/themeStore";
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+import { useLanguageStore } from "../Store/useLanguageStore";
 
 export default function Navbar() {
+  const token = useAuthStore((state) => state.token);
+  const toggleMode = useThemeStore((state) => state.toggleMode);
+  const mode = useThemeStore((state) => state.mode);
+  
+   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
+  const language = useLanguageStore((state) => state.lang);
 
- const token = useAuthStore((state) => state.token);
- 
   const handleLogout = () => {
     useAuthStore.getState().logout();
     window.location.href = "/login";
@@ -23,11 +31,11 @@ export default function Navbar() {
   return (
     <Box
       component="nav"
-      className="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-page/80 backdrop-blur-md"
     >
       <Box className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3 lg:px-8">
         <Box className="flex items-center gap-6">
-          <a href="/" className="text-xl font-bold text-[#00685F]">
+          <a href="/" className="text-xl font-bold text-brand">
             TealMarket
           </a>
 
@@ -35,33 +43,33 @@ export default function Navbar() {
             <Button
               href="/"
               disableElevation
-              className="rounded-lg bg-indigo-100 px-4 py-2 text-sm font-semibold normal-case text-slate-900"
+              className="rounded-lg bg-section px-4 py-2 text-sm font-semibold normal-case text-ink"
             >
               Home
             </Button>
             <Button
               href="/products"
-              className="rounded-lg px-4 py-2 text-sm font-medium normal-case text-slate-600 hover:bg-gray-100"
+              className="rounded-lg px-4 py-2 text-sm font-medium normal-case text-muted hover:bg-section"
             >
               Products
             </Button>
           </Box>
         </Box>
 
-        <Box className="hidden w-full max-w-md items-center gap-3 rounded-xl bg-white px-4 py-2 shadow-sm md:flex">
-          <SearchIcon className="text-slate-500" fontSize="small" />
+        <Box className="hidden w-full max-w-md items-center gap-3 rounded-xl bg-field px-4 py-2 shadow-sm md:flex">
+          <SearchIcon className="text-muted" fontSize="small" />
           <InputBase
             placeholder="Search products, categories..."
-            className="w-full text-sm text-slate-900"
+            className="w-full text-sm text-ink"
           />
         </Box>
 
         <Box className="flex items-center gap-4">
-          <IconButton className="text-slate-800">
+          <IconButton className="text-ink">
             <Badge
               badgeContent={3}
               classes={{
-                badge: "!bg-[#00685F] !text-white !text-[10px] !font-semibold",
+                badge: "!bg-brand !text-page !text-[10px] !font-semibold",
               }}
             >
               <ShoppingBagOutlinedIcon fontSize="small" />
@@ -71,22 +79,30 @@ export default function Navbar() {
           {token ? (
             <Button
               onClick={handleLogout}
-              className="text-sm font-semibold normal-case text-[#00685F]"
+              className="text-sm font-semibold normal-case text-brand"
             >
               Logout
             </Button>
           ) : (
             <Button
               href="/login"
-              className="text-sm font-semibold normal-case text-[#00685F]"
+              className="text-sm font-semibold normal-case text-brand"
             >
               Sign In
             </Button>
           )}
 
-          <Avatar className="h-9 w-9 bg-[#00685F]">
+          <Avatar className="h-9 w-9 bg-brand">
             <PersonIcon fontSize="small" />
           </Avatar>
+
+          <IconButton onClick={toggleMode} className="text-ink">
+            {mode === "light" ?   <DarkModeIcon />:<LightModeIcon />}
+          </IconButton>
+
+          <IconButton onClick={toggleLanguage} className="text-ink">
+            {language === "en" ?  'العربيه' : "English"}
+          </IconButton>
         </Box>
       </Box>
     </Box>

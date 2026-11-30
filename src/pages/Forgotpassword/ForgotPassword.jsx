@@ -44,10 +44,10 @@ export default function ForgotPassword() {
     setServerError(null);
     try {
       await axios.post(
-        'https://knowledgeshop.runasp.net/api/auth/Account/ForgotPassword',
+        'https://knowledgeshop.runasp.net/api/auth/Account/SendCode',
         data
       );
-      navigate('/verify-code', { state: { email: data.email } });
+      navigate("/reset-password", { state: { email: data.email } });
     } catch (error) {
       setServerError(
         error.response?.data?.message || 'Something went wrong. Please try again.'

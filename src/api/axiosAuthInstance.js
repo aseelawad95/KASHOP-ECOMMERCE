@@ -1,9 +1,11 @@
 import axios from "axios";
 import { useAuthStore } from "../Store/useAuthStore";
+import { useLanguageStore } from './../Store/useLanguageStore';
 
 const axiosAuthInstance = axios.create({
   baseURL: import.meta.env.VITE_BASEURL,
-  headers: {
+  headers: 
+{
     "Accept-Language": "en",
   },
 });
@@ -15,6 +17,7 @@ axiosAuthInstance.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+     config.headers['Accept-Language'] = useLanguageStore.getState().lang;
 
     return config; 
   },

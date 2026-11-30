@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
 import {
   Box,
-  Breadcrumbs,
   MenuItem,
   Select,
   Skeleton,
@@ -11,6 +10,7 @@ import {
 import UseGetProductByCategory from "./../../hooks/useGetProductByCategory";
 import ProductCard from "./../../Components/Products/ProductCard";
 import UseCategories from "../../hooks/UseCategories";
+import PageBreadcrumbs from './../../Components/PageBreadcrumbs';
 
 const sortOptions = [
   { value: "default", label: "Default" },
@@ -73,15 +73,7 @@ export default function CategoryProducts() {
 
   return (
     <Box className="mx-auto min-h-[70vh] w-full max-w-7xl px-4 pb-16 pt-24 sm:px-6">
-      <Breadcrumbs className="mb-3 text-sm">
-        <Link to="/" className="text-slate-500 hover:text-[#0f6b5a]">
-          Home
-        </Link>
-        <Typography className="text-sm font-semibold text-[#1b2233]">
-          {categoryName || "Category"}
-        </Typography>
-      </Breadcrumbs>
-
+     <PageBreadcrumbs current={categoryName || "Category"} />
       <Box className="mb-8 flex flex-col gap-4 rounded-2xl bg-[#eef0fb] px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <Box>
           <Typography

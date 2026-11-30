@@ -1,52 +1,58 @@
-import { createTheme } from '@mui/material/styles';
-
+import { createTheme } from "@mui/material/styles";
 
 const lightPalette = {
-  mode: 'light',
-    primary: {
-        main: '#1976d2',
-        contrastText: '#fff',
-      },
-      secondary: {
-        main: '#9c27b0',
-        contrastText: '#fff',
-      },
-      background: {
-        default: '#f5f5f5',
-        paper: '#fff',
-      },
-      text: {
-        primary: '#000',
-        secondary: '#555',
-      },
-      divider: '#e0e0e0',
-
+  mode: "light",
+  primary: {
+    main: "#006b5f",
+    contrastText: "#ffffff",
+  },
+  secondary: {
+    main: "#a66a00",
+    contrastText: "#ffffff",
+  },
+  background: {
+    default: "#faf9ff",
+    paper: "#ffffff",
+  },
+  text: {
+    primary: "#0f172a",
+    secondary: "#475569",
+  },
+  divider: "#e2e8f0",
 };
 
 const darkPalette = {
-  mode: 'dark',
-    primary: {
-        main: '#1976d2',
-        contrastText: '#fff',
-      },
-      secondary: {
-        main: '#9c27b0',
-        contrastText: '#fff',
-      },
-      background: {
-       default: '#121212',
-        paper: '#fff',
-      },
-      text: {
-        primary: '#fff',
-        secondary: '#555',
-      },
-      divider: '#e0e0e0',
-
-}
+  mode: "dark",
+  primary: {
+    main: "#2dd4bf",
+    contrastText: "#00201c",
+  },
+  secondary: {
+    main: "#f5b84a",
+    contrastText: "#2a1a00",
+  },
+  background: {
+    default: "#0b1220",
+    paper: "#131c2e",
+  },
+  text: {
+    primary: "#f1f5f9",
+    secondary: "#94a3b8",
+  },
+  divider: "#243049",
+};
 
 export const getTheme = (mode) => {
   return createTheme({
-    palette: mode === 'light' ? lightPalette : darkPalette,
+    palette: mode === "light" ? lightPalette : darkPalette,
+    components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          body: {
+            transition: "background-color 0.3s ease, color 0.3s ease",
+          },
+        },
+      },
+    },
   });
-}
+};

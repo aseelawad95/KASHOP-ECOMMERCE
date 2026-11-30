@@ -2,9 +2,11 @@
 import { useAuthStore } from './../Store/useAuthStore';
 import axiosAuthInstance from './../api/axiosAuthInstance';
 import { useQuery } from '@tanstack/react-query';
+import { useLanguageStore } from './../Store/useLanguageStore';
 
 
 export default function useCart() {
+  const language = useLanguageStore((state) => state.lang);
     const token = useAuthStore((state) => state.token);
     const getCart = async () =>{
         const response = await axiosAuthInstance.get('Carts');
@@ -12,7 +14,7 @@ export default function useCart() {
     }
 
   return useQuery({
-    queryKey: ['cart'],
+    queryKey: ['cart',language],
     queryFn: getCart,
     enabled: !!token,
     staleTime: 1000 * 60 * 5, // 5 minutes

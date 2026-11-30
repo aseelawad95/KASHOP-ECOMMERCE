@@ -4,11 +4,46 @@
 
 @import "tailwindcss";
 
-@theme {
-  --color-brand: #006b5f;
-  --color-gold: #a66a00;
-  --color-page: #faf9ff;
-  --color-section: #e8eafe;
-  --color-glow: #c9d9ee;
-  --color-field: #eff1fe;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand: #006b5f;
+  --gold: #a66a00;
+  --page: #faf9ff;
+  --section: #e8eafe;
+  --glow: #c9d9ee;
+  --field: #eff1fe;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+}
+
+.dark {
+  --brand: #2dd4bf;
+  --gold: #f5b84a;
+  --page: #0b1220;
+  --section: #131c2e;
+  --glow: #1b2a44;
+  --field: #182238;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #243049;
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-gold: var(--gold);
+  --color-page: var(--page);
+  --color-section: var(--section);
+  --color-glow: var(--glow);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
