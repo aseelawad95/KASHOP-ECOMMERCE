@@ -1,5 +1,7 @@
 import { createTheme } from "@mui/material/styles";
 
+
+
 const lightPalette = {
   mode: "light",
   primary: {
@@ -42,9 +44,13 @@ const darkPalette = {
   divider: "#243049",
 };
 
-export const getTheme = (mode) => {
+export const getTheme = (mode,direction) => {
   return createTheme({
+    direction: direction,
     palette: mode === "light" ? lightPalette : darkPalette,
+    typography: {
+      fontFamily: direction == "rtl" ? "Cairo, Roboto, sans-serif" : "Roboto, Cairo, sans-serif",
+    },
     components: {
       MuiCssBaseline: {
         styleOverrides: {

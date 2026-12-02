@@ -8,7 +8,9 @@ import ForgotPassword from "./pages/Forgotpassword/ForgotPassword";
 import ProductDetails from "./pages/ProductDetails/ProductDetails";
 import Cart from "./pages/Cart/Cart";
 import CategoryProducts from "./pages/CategoryProducts/CategoryProducts";
-import ResetPassword from './pages/ResetPassword/ResetPassword';
+import ResetPassword from "./pages/ResetPassword/ResetPassword";
+import ProtectedRouter from "./ProtectedRouter";
+import Checkout from './pages/Checkout/Checkout';
 
 const router = createBrowserRouter([
   {
@@ -24,34 +26,29 @@ const router = createBrowserRouter([
         element: <ProductDetails />,
       },
       {
-        path: "cart",
-        element: <Cart />,
-      },
-      {
         path: "categories/:id",
         element: <CategoryProducts />,
+      },
+      {
+        element: <ProtectedRouter />,
+        children: [
+          {
+            path: "cart",
+            element: <Cart />,
+           
+          },
+          { path: 'checkout', element: <Checkout /> },
+        ],
       },
     ],
   },
   {
     element: <AuthLayout />,
     children: [
-      {
-        path: "/login",
-        element: <Login />,
-      },
-      {
-        path: "/register",
-        element: <Register />,
-      },
-      {
-        path: "/forgotpassword",
-        element: <ForgotPassword />,
-      },
-      {
-        path: "/reset-password",
-        element: <ResetPassword />,
-      },
+      { path: "/login", element: <Login /> },
+      { path: "/register", element: <Register /> },
+      { path: "/forgotpassword", element: <ForgotPassword /> },
+      { path: "/reset-password", element: <ResetPassword /> },
     ],
   },
 ]);

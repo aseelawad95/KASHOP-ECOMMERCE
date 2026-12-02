@@ -14,6 +14,7 @@ import { useThemeStore } from "../Store/themeStore";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import { useLanguageStore } from "../Store/useLanguageStore";
+import { Link } from 'react-router';
 
 export default function Navbar() {
   const token = useAuthStore((state) => state.token);
@@ -65,11 +66,12 @@ export default function Navbar() {
         </Box>
 
         <Box className="flex items-center gap-4">
-          <IconButton className="text-ink">
+          <IconButton className="text-ink" component={Link} to="/cart">
             <Badge
+              
               badgeContent={3}
               classes={{
-                badge: "!bg-brand !text-page !text-[10px] !font-semibold",
+                badge: "bg-brand text-page text-[10px] font-semibold",
               }}
             >
               <ShoppingBagOutlinedIcon fontSize="small" />

@@ -10,6 +10,7 @@ export default function useCart() {
     const token = useAuthStore((state) => state.token);
     const getCart = async () =>{
         const response = await axiosAuthInstance.get('Carts');
+        console.log(response.data);
            return response.data;
     }
 
@@ -17,7 +18,7 @@ export default function useCart() {
     queryKey: ['cart',language],
     queryFn: getCart,
     enabled: !!token,
-    staleTime: 1000 * 60 * 5, // 5 minutes
+    staleTime: 1000 * 60 * 5, 
   })
     
 }

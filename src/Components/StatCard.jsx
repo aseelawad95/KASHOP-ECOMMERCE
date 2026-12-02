@@ -4,7 +4,7 @@ export default function StatCard({ value, label, description, color }) {
   return (
     <Paper
       elevation={0}
-      className="flex-1 rounded-xl bg-white px-4 py-6 text-center shadow-md"
+      className="flex-1 rounded-xl bg-white px-4 py-6 text-center shadow-md ml-4"
     >
       <Typography
         component="p"
