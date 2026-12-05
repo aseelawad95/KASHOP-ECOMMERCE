@@ -94,7 +94,7 @@ export default function Navbar() {
             </Button>
           )}
 
-          <Avatar className="h-9 w-9 bg-brand">
+          <Avatar className="h-9 w-9 bg-brand text-white" component={Link} to="/profile">
             <PersonIcon fontSize="small" />
           </Avatar>
 

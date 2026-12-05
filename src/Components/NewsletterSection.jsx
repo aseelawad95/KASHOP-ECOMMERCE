@@ -51,7 +51,7 @@ export default function NewsletterSection() {
                       variant="contained"
                       onClick={handleSubscribe}
                       disableElevation
-                     className="h-9 min-w-27 rounded-lg bg-brand px-6 text-sm font-semibold normal-case">
+                     className="h-9 min-w-27 rounded-lg bg-brand px-6 text-sm font-semibold normal-case text-white">
                       Subscribe
                      </Button>
                   </Box>

@@ -11,6 +11,9 @@ import CategoryProducts from "./pages/CategoryProducts/CategoryProducts";
 import ResetPassword from "./pages/ResetPassword/ResetPassword";
 import ProtectedRouter from "./ProtectedRouter";
 import Checkout from './pages/Checkout/Checkout';
+import ProfileLayout from './pages/Profile/ProfileLayout';
+import ProfileInfo from './pages/Profile/ProfileInfo';
+import ProfileOrders from './pages/Profile/ProfileOrders';
 
 const router = createBrowserRouter([
   {
@@ -38,6 +41,14 @@ const router = createBrowserRouter([
            
           },
           { path: 'checkout', element: <Checkout /> },
+          {
+            path: "profile",
+            element: <ProfileLayout />,
+            children: [
+              { index: true, element: <ProfileInfo /> },
+              { path: "orders", element: <ProfileOrders /> }
+            ]
+          }
         ],
       },
     ],
