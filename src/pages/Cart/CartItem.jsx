@@ -1,11 +1,13 @@
-import { Box, Paper, Typography, Button, IconButton } from "@mui/material";
+import { Box, Paper, Typography, IconButton, Stack } from "@mui/material";
+import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import useUpdateCartItem from "../../hooks/useUpdateCartItem";
-import useDeleteItem from './../../hooks/useDeleteItem';
+import useDeleteItem from "./../../hooks/useDeleteItem";
+import { formatMoney } from "./../Profile/Orders/Utils";
+import QuantityStepper from "./QuantityStepper";
 
-export default function CartItem({ item }) {
-  const { mutate: updateCartItem, isPending } = useUpdateCartItem();
+export default function CartItem({ item, imageSrc }) {
+  const { mutate: updateCartItem } = useUpdateCartItem();
   const { mutate: deleteCartItem } = useDeleteItem();
-  
 
   const handelIncrease = () => {
     updateCartItem({ productId: item.productId, count: item.count + 1 });
@@ -15,34 +17,70 @@ export default function CartItem({ item }) {
       updateCartItem({ productId: item.productId, count: item.count - 1 });
     }
   };
-   const handelDelete = () => {
+  const handelDelete = () => {
     deleteCartItem({ productId: item.productId });
-  }
+  };
+
   return (
-    <Paper>
-      <Box>
-        <Typography variant="body1">{item.productName}</Typography>
-        <Typography variant="body2">${item.price.toFixed(2)}</Typography>
-      </Box>
-      <Box>
-        <Button
-          onClick={handelDecrease}
-          disabled={isPending || item.count <= 1}
-        >
-          -
-        </Button>
-        <span>{item.count}</span>
-        <Button onClick={handelIncrease} disabled={isPending}>
-          +
-        </Button>
-        <IconButton aria-label="remove item" color="error" onClick={handelDelete}>
-          🗑️
-        </IconButton>
-      </Box>
-      <Typography variant="body2">Quantity: {item.count}</Typography>
-      <Typography variant="body2">
-        Total: ${item.totalPrice.toFixed(2)}
-      </Typography>
+    <Paper
+      component="article"
+      variant="outlined"
+      elevation={0}
+      className="rounded-xl border-line bg-white p-4 shadow-sm dark:bg-section"
+    >
+      <Stack direction="row" spacing={2}>
+        <Box
+          component="img"
+          src={imageSrc}
+          alt={item.productName}
+          className="size-17.5 shrink-0 rounded-lg bg-field object-cover"
+        />
+
+        <Stack className="min-w-0 flex-1">
+          <Stack direction="row" alignItems="flex-start" spacing={3}>
+            <Stack className="min-w-0 flex-1">
+              <Typography
+                variant="subtitle1"
+                component="h3"
+                className="truncate text-base font-bold text-ink"
+              >
+                {item.productName}
+              </Typography>
+            </Stack>
+            <IconButton
+              size="small"
+              aria-label={`Remove ${item.productName}`}
+              onClick={handelDelete}
+              className="text-muted hover:text-red-700"
+            >
+              <DeleteOutlineRoundedIcon fontSize="small" />
+            </IconButton>
+          </Stack>
+
+          <Stack
+            direction="row"
+            alignItems="center"
+            className="flex-wrap justify-between gap-x-4 gap-y-2"
+          >
+            <Typography className="text-sm text-muted">
+              {formatMoney(item.price)} each
+            </Typography>
+            <Stack direction="row" alignItems="center" className="gap-6">
+              <QuantityStepper
+                quantity={item.count}
+                onIncrease={handelIncrease}
+                onDecrease={handelDecrease}
+              />
+              <Typography
+                component="span"
+                className="min-w-20 text-right text-base font-bold text-ink"
+              >
+                {formatMoney(item.price * item.count)}
+              </Typography>
+            </Stack>
+          </Stack>
+        </Stack>
+      </Stack>
     </Paper>
   );
 }
