@@ -1,5 +1,53 @@
 {
-    "home" :{
-        "Home" :"Home"
+  "navbar": {
+    "brand": "TealMarket",
+    "home": "Home",
+    "products": "Products",
+    "searchPlaceholder": "Search products, categories...",
+    "searchAriaLabel": "search products",
+    "clearSearchAriaLabel": "clear search",
+    "logout": "Logout",
+    "signIn": "Sign In"
+  },
+  "hero": {
+    "badge": "Spring Living Collection 2025",
+    "titleLine1": "Thoughtful objects for",
+    "titleLine2": "modern daily living",
+    "description": "Engineered with purposeful restraint and circular materials. Elevate your everyday rituals with timeless, tactile essentials built to endure.",
+    "exploreProducts": "Explore Products",
+    "ourStory": "Our Story",
+    "certifiedBCorp": "Certified B Corp",
+    "recyclablePackaging": "100% Recyclable Packaging",
+    "imageAlt": "The Terra Vessel Series teapot",
+    "featuredRelease": "Featured Release",
+    "featuredName": "The Terra Vessel Series"
+  },
+  "footer": {
+    "brand": "TealMarket",
+    "description": "Thoughtfully curated essentials designed with minimalism, clarity, and dependable quality.",
+    "shop": {
+      "title": "Shop",
+      "allProducts": "All Products",
+      "featuredCollections": "Featured Collections",
+      "newArrivals": "New Arrivals"
+    },
+    "support": {
+      "title": "Support",
+      "helpCenter": "Help Center",
+      "orderTracking": "Order Tracking",
+      "returnsExchanges": "Returns & Exchanges"
+    },
+    "account": {
+      "title": "Account",
+      "signIn": "Sign In",
+      "createAccount": "Create Account",
+      "preferences": "Preferences"
+    },
+    "company": {
+      "title": "Company",
+      "aboutUs": "About Us",
+      "careers": "Careers",
+      "pressMedia": "Press & Media"
     }
+  }
 }

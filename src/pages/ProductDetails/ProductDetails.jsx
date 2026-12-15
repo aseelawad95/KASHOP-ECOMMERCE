@@ -31,7 +31,7 @@ export default function ProductDetails() {
   return (
     <Box
       component="main"
-      className="flex min-h-screen w-full justify-center overflow-x-hidden bg-[#f8f9ff] py-4 sm:py-6 md:py-10"
+      className="flex min-h-screen w-full justify-center overflow-x-hidden bg-[#f8f9ff] py-4 sm:py-6"
     >
       <Container maxWidth="lg" className="mx-auto! w-full px-3 sm:px-6 pt-15">
         <PageBreadcrumbs current={"Product Details"}  />

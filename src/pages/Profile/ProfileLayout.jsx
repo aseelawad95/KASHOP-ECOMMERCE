@@ -93,12 +93,13 @@ export default function ProfileLayout() {
 
   return (
     <Box
+    className='pt-15'
       sx={{
         display: "grid",
         gridTemplateColumns: { xs: "1fr", md: "280px 1fr" },
         gap: 2,
         py: 4,
-        pt: { xs: 12, md: 20 },
+        pt: { xs: 12, md: 20,lg:30 },
       }}
     >
       <Paper component="aside" variant="outlined" className="self-start">

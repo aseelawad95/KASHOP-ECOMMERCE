@@ -1,18 +1,43 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import axiosInstance from "../api/axiosInstancs";
-import { useLanguageStore } from './../Store/useLanguageStore';
+import { useLanguageStore } from "./../Store/useLanguageStore";
 
-export default function UseProducts() {
+export default function UseProducts({
+  page = 1,
+  limit = 10,
+  sortBy,
+  ascending,
+  search,
+} = {}) {
   const language = useLanguageStore((state) => state.lang);
+  const cleanSearch = search?.trim() || undefined;
+
   const getProducts = async () => {
-     const response = await axiosInstance.get(`Products`);
-   
-     console.log(response.data.response.data)
-    return response.data.response.data;
+    const response = await axiosInstance.get("Products", {
+      params: {
+        page,
+        limit,
+        sortBy,
+        ascending,
+        search: cleanSearch,
+      },
+    });
+
+    const result = response.data.response;
+    const items = result.data ?? [];
+
+    const totalCount =
+      result.totalCount ?? result.totalItems ?? result.total ?? items.length;
+    const totalPages =
+      result.totalPages ?? Math.max(1, Math.ceil(totalCount / limit));
+
+    return { items, totalCount, totalPages };
   };
+
   return useQuery({
-    queryKey: ["Products",language],
+    queryKey: ["Products", language, page, limit, sortBy, ascending, cleanSearch],
     queryFn: getProducts,
-    staleTime: 1000 * 60 * 1,
+    staleTime: 1000 * 60,
+    placeholderData: keepPreviousData,
   });
 }

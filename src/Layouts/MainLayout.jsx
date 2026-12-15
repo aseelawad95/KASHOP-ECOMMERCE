@@ -13,7 +13,7 @@ export default function MainLayout() {
     
     
        <Navbar />
-      <main className="mx-auto w-full max-w-[1600px] px-3 pt-20 lg:px-4">
+      <main className="mx-auto w-full max-w-[1600px] px-3  lg:px-4">
         <Outlet />
       </main>
       {!hideFooter && <Footer />}

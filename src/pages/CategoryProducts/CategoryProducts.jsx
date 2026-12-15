@@ -1,16 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
-import {
-  Box,
-  MenuItem,
-  Select,
-  Skeleton,
-  Typography,
-} from "@mui/material";
+import { Box, MenuItem, Select, Skeleton, Typography } from "@mui/material";
 import UseGetProductByCategory from "./../../hooks/useGetProductByCategory";
 import ProductCard from "./../../Components/Products/ProductCard";
 import UseCategories from "../../hooks/UseCategories";
-import PageBreadcrumbs from './../../Components/PageBreadcrumbs';
+import PageBreadcrumbs from "./../../Components/PageBreadcrumbs";
 
 const sortOptions = [
   { value: "default", label: "Default" },
@@ -22,7 +16,11 @@ const sortOptions = [
 function ProductSkeleton() {
   return (
     <Box className="rounded-xl bg-white p-3 shadow-sm">
-      <Skeleton variant="rounded" className="aspect-square w-full" height="auto" />
+      <Skeleton
+        variant="rounded"
+        className="aspect-square w-full"
+        height="auto"
+      />
       <Skeleton width="40%" className="mt-3" />
       <Skeleton width="90%" />
       <Box className="mt-3 flex items-center justify-between">
@@ -51,10 +49,10 @@ export default function CategoryProducts() {
 
   const categories = Array.isArray(categoriesData)
     ? categoriesData
-    : categoriesData?.data ?? [];
+    : (categoriesData?.data ?? []);
 
   const categoryName = categories.find(
-    (c) => String(c.id) === String(id)
+    (c) => String(c.id) === String(id),
   )?.name;
 
   const sortedProducts = useMemo(() => {
@@ -73,7 +71,7 @@ export default function CategoryProducts() {
 
   return (
     <Box className="mx-auto min-h-[70vh] w-full max-w-7xl px-4 pb-16 pt-24 sm:px-6">
-     <PageBreadcrumbs current={categoryName || "Category"} />
+      <PageBreadcrumbs current={categoryName || "Category"} />
       <Box className="mb-8 flex flex-col gap-4 rounded-2xl bg-[#eef0fb] px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <Box>
           <Typography
@@ -94,6 +92,12 @@ export default function CategoryProducts() {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
           className="min-w-48 bg-white"
+          sx={{
+            "& .MuiSelect-nativeInput": {
+              opacity: "0 !important",
+              pointerEvents: "none",
+            },
+          }}
         >
           {sortOptions.map((option) => (
             <MenuItem key={option.value} value={option.value}>
@@ -112,7 +116,8 @@ export default function CategoryProducts() {
       ) : isError ? (
         <Box className="flex items-center justify-center py-16">
           <Typography color="error" className="text-center">
-            {error?.message || "Something went wrong while loading the products."}
+            {error?.message ||
+              "Something went wrong while loading the products."}
           </Typography>
         </Box>
       ) : sortedProducts.length === 0 ? (

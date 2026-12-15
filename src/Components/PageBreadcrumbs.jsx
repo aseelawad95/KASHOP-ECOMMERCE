@@ -17,7 +17,7 @@ export default function PageBreadcrumbs({ current }) {
         className="flex items-center gap-1 text-sm text-slate-500 transition-colors hover:text-[#0f6b5a]"
       >
         <HomeOutlinedIcon fontSize="small" />
-        {t('home.Home')}
+        {t('navbar.home')}
       </Link>
       <Typography className="text-sm font-semibold text-[#1b2233]">
         {current}

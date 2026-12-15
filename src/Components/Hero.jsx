@@ -13,44 +13,44 @@ import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import RecyclingRoundedIcon from "@mui/icons-material/RecyclingRounded";
 import heroImage from "../assets/hero_1.png";
+import { useTranslation } from "react-i18next";
 
 export default function Hero() {
+  const { t } = useTranslation();
+
   return (
-        <Box
+    <Box
       component="section"
-      className="w-full overflow-x-hidden bg-[#f8f9ff] bg-[radial-gradient(circle_at_100%_0%,#d6f1f8,transparent_35%)] px-3 pb-3 pt-[68px] sm:px-4 sm:pb-4 sm:pt-[76px] lg:px-5 lg:pb-5 lg:pt-[76px]"
+      className="w-full overflow-x-hidden bg-page bg-[radial-gradient(circle_at_100%_0%,var(--glow),transparent_35%)] px-3 pb-3 pt-[68px] sm:px-4 sm:pb-4 sm:pt-[76px] lg:px-5 lg:pb-5 lg:pt-[76px]"
     >
-      <Box className="mx-auto w-full max-w-[1600px] rounded-2xl bg-white p-5 shadow-sm sm:p-8 lg:p-7">
+      <Box className="mx-auto w-full max-w-[1600px] rounded-2xl border border-line bg-section p-5 shadow-sm sm:p-8 lg:p-7">
         <Box className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_40%] lg:gap-x-12">
-          
           <Stack className="min-w-0 items-center text-center lg:items-start lg:text-left">
             <Chip
               size="small"
-              label="Spring Living Collection 2025"
+              label={t("hero.badge")}
               icon={
                 <Box
                   component="span"
-                  className="ml-2 inline-block h-2 w-2 rounded-full bg-[#0f6b5a]"
+                  className="ml-2 inline-block h-2 w-2 rounded-full bg-brand"
                 />
               }
-              className="max-w-full bg-[#e8edfb] text-xs font-medium text-[#0f6b5a] [&_.MuiChip-label]:pl-2"
+              className="max-w-full bg-field text-xs font-medium text-brand [&_.MuiChip-label]:pl-2"
             />
 
             <Typography
               variant="h1"
-              className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-[#1b2233] sm:text-5xl lg:text-[clamp(2.25rem,3.6vw,3.75rem)]"
+              className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[clamp(2.25rem,3.6vw,3.75rem)]"
             >
-              Thoughtful objects for <br className="hidden lg:block" />
-              modern daily living
+              {t("hero.titleLine1")} <br className="hidden lg:block" />
+              {t("hero.titleLine2")}
             </Typography>
 
             <Typography
               variant="body1"
-              className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0"
+              className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-muted sm:text-lg lg:mx-0"
             >
-              Engineered with purposeful restraint and circular materials.
-              Elevate your everyday rituals with timeless, tactile essentials
-              built to endure.
+              {t("hero.description")}
             </Typography>
 
             <Stack
@@ -61,18 +61,18 @@ export default function Hero() {
                 variant="contained"
                 disableElevation
                 endIcon={<ArrowForwardIcon fontSize="small" />}
-                className="w-full rounded-lg bg-linear-to-b from-[#2f8573] to-[#1d6b5a] px-5 py-2.5 text-sm font-semibold normal-case text-white hover:brightness-110 sm:w-auto"
+                className="w-full rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold normal-case text-page hover:brightness-110 sm:w-auto"
               >
-                Explore Products
+                {t("hero.exploreProducts")}
               </Button>
 
               <Button
                 variant="contained"
                 disableElevation
                 endIcon={<MenuBookOutlinedIcon fontSize="small" />}
-                className="w-full rounded-lg bg-[#eef0fb] px-5 py-2.5 text-sm font-semibold normal-case text-[#1b2233] hover:bg-[#e3e7f7] sm:w-auto"
+                className="w-full rounded-lg bg-field px-5 py-2.5 text-sm font-semibold normal-case text-ink hover:bg-line sm:w-auto"
               >
-                Our Story
+                {t("hero.ourStory")}
               </Button>
             </Stack>
 
@@ -82,21 +82,21 @@ export default function Hero() {
               className="mt-8 flex-wrap justify-center gap-x-4 gap-y-2 lg:justify-start"
             >
               <Stack direction="row" alignItems="center" className="gap-1.5">
-                <VerifiedRoundedIcon fontSize="small" className="text-[#0f6b5a]" />
-                <Typography variant="caption" className="text-slate-600">
-                  Certified B Corp
+                <VerifiedRoundedIcon fontSize="small" className="text-brand" />
+                <Typography variant="caption" className="text-muted">
+                  {t("hero.certifiedBCorp")}
                 </Typography>
               </Stack>
 
               <Box
                 component="span"
-                className="hidden h-1 w-1 rounded-full bg-slate-300 sm:block"
+                className="hidden h-1 w-1 rounded-full bg-line sm:block"
               />
 
               <Stack direction="row" alignItems="center" className="gap-1.5">
-                <RecyclingRoundedIcon fontSize="small" className="text-[#0f6b5a]" />
-                <Typography variant="caption" className="text-slate-600">
-                  100% Recyclable Packaging
+                <RecyclingRoundedIcon fontSize="small" className="text-brand" />
+                <Typography variant="caption" className="text-muted">
+                  {t("hero.recyclablePackaging")}
                 </Typography>
               </Stack>
             </Stack>
@@ -116,26 +116,26 @@ export default function Hero() {
 
             <Paper
               elevation={0}
-              className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-white/95 px-4 py-3 backdrop-blur"
+              className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-xl bg-section/95 px-4 py-3 text-ink backdrop-blur"
             >
               <Box className="min-w-0 text-left">
                 <Typography
                   variant="caption"
-                  className="block text-[10px] font-medium uppercase tracking-wider text-slate-500"
+                  className="block text-[10px] font-medium uppercase tracking-wider text-muted"
                 >
-                  Featured Release
+                  {t("hero.featuredRelease")}
                 </Typography>
                 <Typography
                   variant="subtitle1"
-                  className="truncate text-sm font-semibold text-[#1b2233] sm:text-base"
+                  className="truncate text-sm font-semibold text-ink sm:text-base"
                 >
-                  The Terra Vessel Series
+                  {t("hero.featuredName")}
                 </Typography>
               </Box>
               <Typography
                 variant="h6"
                 component="span"
-                className="shrink-0 text-base font-bold text-[#0f6b5a] sm:text-lg"
+                className="shrink-0 text-base font-bold text-brand sm:text-lg"
               >
                 $84.00
               </Typography>

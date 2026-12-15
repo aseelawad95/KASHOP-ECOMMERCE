@@ -7,29 +7,51 @@ import {
   List,
   Link,
 } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   const columns = [
     {
-      title: "Shop",
-      links: ["All Products", "Featured Collections", "New Arrivals"],
+      title: t("footer.shop.title"),
+      links: [
+        t("footer.shop.allProducts"),
+        t("footer.shop.featuredCollections"),
+        t("footer.shop.newArrivals"),
+      ],
     },
     {
-      title: "Support",
-      links: ["Help Center", "Order Tracking", "Returns & Exchanges"],
+      title: t("footer.support.title"),
+      links: [
+        t("footer.support.helpCenter"),
+        t("footer.support.orderTracking"),
+        t("footer.support.returnsExchanges"),
+      ],
     },
     {
-      title: "Account",
-      links: ["Sign In", "Create Account", "Preferences"],
+      title: t("footer.account.title"),
+      links: [
+        t("footer.account.signIn"),
+        t("footer.account.createAccount"),
+        t("footer.account.preferences"),
+      ],
     },
     {
-      title: "Company",
-      links: ["About Us", "Careers", "Press & Media"],
+      title: t("footer.company.title"),
+      links: [
+        t("footer.company.aboutUs"),
+        t("footer.company.careers"),
+        t("footer.company.pressMedia"),
+      ],
     },
   ];
 
   return (
-    <Box component="footer" className="w-full bg-white font-sans">
+    <Box
+      component="footer"
+      className="w-full border-t border-line bg-section font-sans"
+    >
       <Container className="px-8 py-8">
         <Grid
           container
@@ -39,16 +61,15 @@ export default function Footer() {
           <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Typography
               component="h2"
-              className="mb-3 text-[15px] font-bold leading-none text-[#0f6b5c]"
+              className="mb-3 text-[15px] font-bold leading-none text-brand"
             >
-              TealMarket
+              {t("footer.brand")}
             </Typography>
             <Typography
               component="p"
-              className="max-w-47.5 text-xs leading-[1.45] text-gray-700"
+              className="max-w-47.5 text-xs leading-[1.45] text-muted"
             >
-              Thoughtfully curated essentials designed with minimalism, clarity,
-              and dependable quality.
+              {t("footer.description")}
             </Typography>
           </Grid>
 
@@ -57,7 +78,7 @@ export default function Footer() {
             <Grid key={col.title} size={{ xs: 12, sm: 6, md: 2 }}>
               <Typography
                 component="h3"
-                className="mb-2 text-[13px] font-semibold leading-none text-gray-900"
+                className="mb-2 text-[13px] font-semibold leading-none text-ink"
               >
                 {col.title}
               </Typography>
@@ -67,7 +88,7 @@ export default function Footer() {
                     <Link
                       href="#"
                       underline="none"
-                      className="text-xs leading-[1.4] text-gray-600 transition-colors hover:text-[#0f6b5c]"
+                      className="text-xs leading-[1.4] text-muted transition-colors hover:text-brand"
                     >
                       {label}
                     </Link>

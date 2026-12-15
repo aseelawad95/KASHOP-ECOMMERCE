@@ -1,5 +1,53 @@
 {
-    "home" :{
-        "Home" :"الرئيسية"
+  "navbar": {
+    "brand": "تيل ماركت",
+    "home": "الرئيسية",
+    "products": "المنتجات",
+    "searchPlaceholder": "ابحث عن منتجات، فئات...",
+    "searchAriaLabel": "ابحث عن المنتجات",
+    "clearSearchAriaLabel": "مسح البحث",
+    "logout": "تسجيل الخروج",
+    "signIn": "تسجيل الدخول"
+  },
+  "hero": {
+    "badge": "مجموعة الربيع للحياة العصرية 2025",
+    "titleLine1": "قطع مدروسة",
+    "titleLine2": "لحياتك اليومية العصرية",
+    "description": "مصنوعة بعناية وبساطة مقصودة ومن مواد قابلة لإعادة التدوير. ارتقِ بطقوسك اليومية مع أساسيات خالدة وملموسة صُنعت لتدوم.",
+    "exploreProducts": "تصفّح المنتجات",
+    "ourStory": "قصتنا",
+    "certifiedBCorp": "شركة B Corp معتمدة",
+    "recyclablePackaging": "تغليف قابل لإعادة التدوير 100%",
+    "imageAlt": "طقم أباريق سلسلة تيرا فيسل",
+    "featuredRelease": "إصدار مميز",
+    "featuredName": "سلسلة تيرا فيسل"
+  },
+  "footer": {
+    "brand": "تيل ماركت",
+    "description": "أساسيات منتقاة بعناية، مصممة بروح البساطة والوضوح وجودة يُعتمد عليها.",
+    "shop": {
+      "title": "تسوّق",
+      "allProducts": "كل المنتجات",
+      "featuredCollections": "المجموعات المميزة",
+      "newArrivals": "وصل حديثاً"
+    },
+    "support": {
+      "title": "الدعم",
+      "helpCenter": "مركز المساعدة",
+      "orderTracking": "تتبع الطلب",
+      "returnsExchanges": "الإرجاع والاستبدال"
+    },
+    "account": {
+      "title": "الحساب",
+      "signIn": "تسجيل الدخول",
+      "createAccount": "إنشاء حساب",
+      "preferences": "التفضيلات"
+    },
+    "company": {
+      "title": "الشركة",
+      "aboutUs": "من نحن",
+      "careers": "الوظائف",
+      "pressMedia": "الصحافة والإعلام"
     }
+  }
 }

@@ -7,7 +7,7 @@ import { getTheme } from './theme';
 import { useThemeStore } from './Store/themeStore';
 import { useLanguageStore } from './Store/useLanguageStore';
 import { CssBaseline } from '@mui/material';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 const queryClient = new QueryClient();
@@ -16,20 +16,25 @@ export default function App() {
   const { i18n } = useTranslation();
   const mode = useThemeStore((state) => state.mode);
   const lang = useLanguageStore((state) => state.lang);
-  const direction = lang === "ar" ? "rtl" : "ltr";
-  const theme = getTheme(mode, direction);
+  const direction = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const theme = useMemo(() => getTheme(mode, direction), [mode, direction]);
 
   useEffect(() => {
     i18n.changeLanguage(lang);
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = direction;
   }, [lang, i18n, direction]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', mode === 'dark');
+  }, [mode]);
 
   return (
     <ThemeProvider theme={theme}>
       <QueryClientProvider client={queryClient}>
         <CssBaseline />
-        <ToastContainer />
+        <ToastContainer theme={mode} />
         <RouterProvider router={router} />
       </QueryClientProvider>
     </ThemeProvider>

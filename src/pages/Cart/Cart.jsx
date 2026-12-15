@@ -1,6 +1,4 @@
-import { useMemo } from 'react';
 import useCart from '../../hooks/useCart';
-import UseProducts from '../../hooks/UseProducts';
 import { Box, Button, Alert, Container,Typography,Paper, Stack } from '@mui/material';
 import { Link } from 'react-router';
 import CartSummary from './CartSummary';
@@ -12,17 +10,11 @@ import CartListHeader from './CartListHeader';
 
 export default function Cart() {
     const { data: cartData, isPending, isError, error } = useCart();
-  const { data: products } = UseProducts();
 
   const items = cartData?.items ?? [];
   const subtotal = cartData?.cartTotal || 0;
 
-  const imageById = useMemo(() => {
-    const list = Array.isArray(products) ? products : products?.data ?? [];
-    return Object.fromEntries(
-      list.map((p) => [p.id, p.mainImg ?? p.image ?? p.imageUrl])
-    );
-  }, [products]);
+
 
   
   const handleClear = () => console.log("clear cart");
@@ -30,7 +22,7 @@ export default function Cart() {
 
   
   return (
-    <Container maxWidth={false} className='max-w-6xlpx-4 py-10 sm:px-6'>
+    <Container maxWidth={false} className='max-w-6xlpx-4 py-10 sm:px-6 pt-20'>
       <CartPageHeader itemsCount={cartData?.items?.length || 0} />
       {isPending && <CartSkeleton />}
       {isError && (
@@ -60,14 +52,13 @@ export default function Cart() {
 
 
       {!isPending && !isError && items.length > 0 && (
-        <Box className='mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px] '>
+        <Box className='mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]'>
           <Stack spacing={2}>
                <CartListHeader count={items.length} onClear={handleClear}/>
                {items.map((item) => (
                 <CartItem
                   key={item.id}
                   item={item}
-                  imageSrc={imageById[item.productId]}
                 />
                ))}
           </Stack>

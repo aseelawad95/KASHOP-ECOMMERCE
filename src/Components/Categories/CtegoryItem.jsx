@@ -10,7 +10,7 @@ export default function CtegoryItem({ category }) {
   return (
     <Card
       elevation={0}
-      className="rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md"
+      className="rounded-xl border border-line bg-section shadow-sm transition-shadow hover:shadow-md"
     >
       <CardActionArea
         component={Link}
@@ -20,20 +20,20 @@ export default function CtegoryItem({ category }) {
         <Avatar
           src={image}
           alt={name}
-          className="h-12 w-12 bg-[#eef0fb] text-[#0f6b5a] sm:h-14 sm:w-14"
+          className="h-12 w-12 bg-field text-brand sm:h-14 sm:w-14"
         >
           <CategoryOutlinedIcon />
         </Avatar>
 
         <Typography
           variant="subtitle2"
-          className="w-full truncate text-sm font-bold text-[#1b2233]"
+          className="w-full truncate text-sm font-bold text-ink"
         >
           {name}
         </Typography>
 
         {typeof count === "number" && (
-          <Typography variant="caption" className="text-[11px] text-slate-500">
+          <Typography variant="caption" className="text-[11px] text-muted">
             {count} Products
           </Typography>
         )}
