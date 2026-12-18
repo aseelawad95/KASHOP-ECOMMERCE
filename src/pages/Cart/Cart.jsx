@@ -1,26 +1,23 @@
 import useCart from '../../hooks/useCart';
-import { Box, Button, Alert, Container,Typography,Paper, Stack } from '@mui/material';
+import { Box, Button, Alert, Container, Typography, Paper, Stack } from '@mui/material';
 import { Link } from 'react-router';
 import CartSummary from './CartSummary';
 import CartItem from './CartItem';
 import CartPageHeader from './CartPageHeader';
 import CartSkeleton from './CartSkeleton';
 import CartListHeader from './CartListHeader';
-
+import useDeleteCart from './../../hooks/useDeleteCart';
 
 export default function Cart() {
-    const { data: cartData, isPending, isError, error } = useCart();
+  const { data: cartData, isPending, isError, error } = useCart();
 
   const items = cartData?.items ?? [];
   const subtotal = cartData?.cartTotal || 0;
 
+  const { mutate: clearCart, isPending: clearing } = useDeleteCart();
 
+  const handleClear = () => clearCart();
 
-  
-  const handleClear = () => console.log("clear cart");
-   
-
-  
   return (
     <Container maxWidth={false} className='max-w-6xlpx-4 py-10 sm:px-6 pt-20'>
       <CartPageHeader itemsCount={cartData?.items?.length || 0} />
@@ -32,7 +29,7 @@ export default function Cart() {
       )}
 
       {!isPending && !isError && items.length === 0 && (
-         <Paper
+        <Paper
           variant="outlined"
           elevation={0}
           className="mt-6 rounded-2xl border-dashed border-line bg-transparent py-16 text-center"
@@ -50,21 +47,21 @@ export default function Cart() {
         </Paper>
       )}
 
-
       {!isPending && !isError && items.length > 0 && (
         <Box className='mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_380px]'>
           <Stack spacing={2}>
-               <CartListHeader count={items.length} onClear={handleClear}/>
-               {items.map((item) => (
-                <CartItem
-                  key={item.id}
-                  item={item}
-                />
-               ))}
+            <CartListHeader
+              count={items.length}
+              onClear={handleClear}
+              disabled={clearing}
+            />
+            {items.map((item) => (
+              <CartItem key={item.id} item={item} />
+            ))}
           </Stack>
-           <CartSummary total={subtotal} />
+          <CartSummary total={subtotal} />
         </Box>
       )}
     </Container>
-  )
+  );
 }

@@ -15,6 +15,7 @@ import ProfileLayout from './pages/Profile/ProfileLayout';
 import ProfileInfo from './pages/Profile/ProfileInfo';
 import ProfileOrders from './pages/Profile/ProfileOrders';
 import AllProducts from "./pages/allProducts/AllProducts";
+import WishlistPage from "./pages/Wishlist/WishlistPage";
 
 const router = createBrowserRouter([
   {
@@ -46,6 +47,7 @@ const router = createBrowserRouter([
            
           },
           { path: 'checkout', element: <Checkout /> },
+          { path: 'Wishlist', element: <WishlistPage /> },
           {
             path: "profile",
             element: <ProfileLayout />,

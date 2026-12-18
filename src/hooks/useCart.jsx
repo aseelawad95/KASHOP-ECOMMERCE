@@ -8,6 +8,7 @@ import { useLanguageStore } from './../Store/useLanguageStore';
 export default function useCart() {
   const language = useLanguageStore((state) => state.lang);
     const token = useAuthStore((state) => state.token);
+    // console.log(token)
     const getCart = async () =>{
         const response = await axiosAuthInstance.get('Carts');
         console.log(response.data);

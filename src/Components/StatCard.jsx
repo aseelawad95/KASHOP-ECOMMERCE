@@ -4,7 +4,7 @@ export default function StatCard({ value, label, description, color }) {
   return (
     <Paper
       elevation={0}
-      className="w-full min-w-0 rounded-2xl border border-line bg-section px-4 py-6 text-center shadow-md sm:px-5 sm:py-8 lg:px-6 lg:py-10"
+      className="w-full min-w-0 rounded-2xl border border-line  px-4 py-6 text-center shadow-md sm:px-5 sm:py-8 lg:px-6 lg:py-10"
     >
       <Typography
         component="p"
@@ -20,6 +20,7 @@ export default function StatCard({ value, label, description, color }) {
       >
         {label}
       </Typography>
+
 
       <Typography
         component="p"

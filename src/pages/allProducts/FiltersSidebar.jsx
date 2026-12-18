@@ -73,7 +73,7 @@ function FiltersPanel({
                     onChange={() => toggleCategory(cat.id)}
                   />
                 }
-                label={<span className="text-sm text-muted">{cat.name}</span>}
+                label={<span className="text-sm text-muted p-1">{cat.name}</span>}
               />
               <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-field px-1.5 text-[11px] text-muted">
                 {categoryCounts[cat.id] ?? 0}
@@ -91,7 +91,7 @@ function FiltersPanel({
           <Chip
             size="small"
             label={priceLabel}
-            className="bg-glow text-xs font-semibold text-brand"
+            className="bg-glow text-xs font-semibold text-brand p-1"
           />
         }
       >
@@ -114,7 +114,7 @@ function FiltersPanel({
       <Divider className="border-line!" />
 
       {/* Reviews */}
-      <Section title="Customer Reviews">
+      <Section title="Customer Reviews" className='gap-1'>
         <RadioGroup
           value={filters.minRating}
           onChange={(e) => setFilter('minRating', Number(e.target.value))}
@@ -126,9 +126,9 @@ function FiltersPanel({
               className="m-0"
               control={<Radio size="small" />}
               label={
-                <span className="flex items-center gap-1 text-sm text-muted">
+                <span className="flex items-center gap-2 text-sm text-muted">
                   {label}
-                  {value > 0 && <StarIcon className="text-gold" sx={{ fontSize: 14 }} />}
+                  {value > 0 && <StarIcon className="text-gold" sx={{ fontSize: 14 ,}} />}
                 </span>
               }
             />
@@ -150,7 +150,7 @@ function FiltersPanel({
                 clickable
                 color={active ? 'primary' : 'default'}
                 onClick={() => togglePreference(key)}
-                className={active ? '' : 'bg-field text-muted'}
+                className={active ? '' : 'bg-field text-muted px-1'}
               />
             );
           })}

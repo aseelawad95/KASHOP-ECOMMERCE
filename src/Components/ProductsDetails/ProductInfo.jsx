@@ -6,11 +6,27 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import AddIcon from "@mui/icons-material/Add";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { starsClass, primaryBtn } from "./styles";
+import { useAuthStore } from './../../Store/useAuthStore';
+import { useNavigate } from "react-router";
+import useAddToCart from "../../hooks/useAddToCart";
 
 const MAX_QTY_PER_ORDER = 10;
 
 export default function ProductInfo({ product }) {
   const { name, description, price, rate, quantity, reviews = [] } = product;
+    const token = useAuthStore((state) => state.token);
+    const { mutate: addToCart } = useAddToCart();
+    
+    const navigate = useNavigate();
+
+   const handleAddToCart = (e) => {
+    e.stopPropagation();
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+    addToCart(product.id);
+  };
 
   const [qty, setQty] = useState(1);
   const [liked, setLiked] = useState(false);
@@ -103,6 +119,7 @@ export default function ProductInfo({ product }) {
           variant="contained"
           disableElevation
           disabled={!inStock}
+          onClick={handleAddToCart}
           startIcon={<ShoppingCartOutlinedIcon />}
           className={`w-full sm:w-auto sm:grow ${primaryBtn}`}
         >

@@ -10,7 +10,7 @@ export default function CtegoryItem({ category }) {
   return (
     <Card
       elevation={0}
-      className="rounded-xl border border-line bg-section shadow-sm transition-shadow hover:shadow-md"
+      className="rounded-xl border border-line shadow-sm transition-shadow hover:shadow-md"
     >
       <CardActionArea
         component={Link}

@@ -32,7 +32,7 @@ export default function AllProducts() {
     error,
     isPlaceholderData,
   } = UseProducts({ page, limit: PAGE_SIZE, search });
-
+  
   const { data: categoriesData } = UseCategories();
 
   const categories = useMemo(() => toArray(categoriesData), [categoriesData]);
@@ -56,6 +56,7 @@ export default function AllProducts() {
     categoryCounts,
     filteredProducts,
   } = useProductFilters(products);
+
 
   const handlePageChange = (_event, value) => {
     const params = new URLSearchParams(searchParams);

@@ -69,7 +69,7 @@ export default function Products() {
                   label={item}
                   clickable
                   onClick={() => setFilter(item)}
-                  className={`px-1 text-xs font-semibold ${
+                  className={`px-2 text-xs font-semibold ${
                     active
                       ? "bg-glow text-brand hover:bg-glow"
                       : "border border-line bg-section text-muted hover:bg-field"

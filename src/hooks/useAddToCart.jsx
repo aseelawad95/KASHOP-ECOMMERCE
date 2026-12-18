@@ -18,7 +18,6 @@ export default function useAddToCart() {
 
   return useMutation({
     mutationFn: async (productId) => {
-      console.log("mutationFn called, productId =", productId);
 
       const { data } = await axiosAuthInstance.post("Carts", {
         productId,

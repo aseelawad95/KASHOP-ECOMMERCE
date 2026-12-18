@@ -1,6 +1,6 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import axiosInstance from "../api/axiosInstancs";
 import { useLanguageStore } from "./../Store/useLanguageStore";
+import axiosAuthInstance from './../api/axiosAuthInstance';
 
 export default function UseProducts({
   page = 1,
@@ -13,7 +13,7 @@ export default function UseProducts({
   const cleanSearch = search?.trim() || undefined;
 
   const getProducts = async () => {
-    const response = await axiosInstance.get("Products", {
+    const response = await axiosAuthInstance.get("Products", {
       params: {
         page,
         limit,
@@ -26,6 +26,8 @@ export default function UseProducts({
     const result = response.data.response;
     const items = result.data ?? [];
 
+      console.log("result :",result);
+      
     const totalCount =
       result.totalCount ?? result.totalItems ?? result.total ?? items.length;
     const totalPages =
