@@ -126,7 +126,7 @@ function FiltersPanel({
               className="m-0"
               control={<Radio size="small" />}
               label={
-                <span className="flex items-center gap-2 text-sm text-muted">
+                <span className="flex items-center gap-2 text-sm text-muted m-1">
                   {label}
                   {value > 0 && <StarIcon className="text-gold" sx={{ fontSize: 14 ,}} />}
                 </span>

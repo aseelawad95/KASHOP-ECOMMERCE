@@ -1,7 +1,6 @@
 import {
   Box,
   Container,
-  Grid,
   Typography,
   ListItem,
   List,
@@ -53,12 +52,8 @@ export default function Footer() {
       className="w-full border-t border-line bg-section font-sans"
     >
       <Container className="px-8 py-8">
-        <Grid
-          container
-          columnSpacing={{ xs: 2, sm: 4, md: 8 }}
-          rowSpacing={{ xs: 4, md: 4 }}
-        >
-          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Box className="flex flex-col items-start gap-8 sm:flex-row sm:flex-wrap sm:justify-center md:flex-nowrap md:gap-16">
+          <Box>
             <Typography
               component="h2"
               className="mb-3 text-[15px] font-bold leading-none text-brand"
@@ -71,14 +66,14 @@ export default function Footer() {
             >
               {t("footer.description")}
             </Typography>
-          </Grid>
+          </Box>
 
           {/* Link columns */}
           {columns.map((col) => (
-            <Grid key={col.title} size={{ xs: 12, sm: 6, md: 2 }}>
+            <Box key={col.title}>
               <Typography
                 component="h3"
-                className="mb-2 text-[13px] font-semibold leading-none text-ink"
+                className="text-[13px] font-semibold leading-none text-ink"
               >
                 {col.title}
               </Typography>
@@ -88,16 +83,16 @@ export default function Footer() {
                     <Link
                       href="#"
                       underline="none"
-                      className="text-xs leading-[1.4] text-muted transition-colors hover:text-brand"
+                      className="text-xs leading-none text-muted transition-colors hover:text-brand"
                     >
                       {label}
                     </Link>
                   </ListItem>
                 ))}
               </List>
-            </Grid>
+            </Box>
           ))}
-        </Grid>
+        </Box>
       </Container>
     </Box>
   );

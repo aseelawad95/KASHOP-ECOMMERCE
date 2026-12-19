@@ -25,9 +25,9 @@ export default function ProductsHeader({ count }) {
 
         <Box className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <Box>
-            <Typography variant="h4" component="h1" className="font-extrabold text-ink">
+            {/* <Typography variant="h4" component="h1" className="font-extrabold text-ink">
               All Products
-            </Typography>
+            </Typography> */}
             <Typography variant="body2" className="mt-1! text-muted">
               Showing {count} thoughtfully engineered essentials for modern daily living.
             </Typography>

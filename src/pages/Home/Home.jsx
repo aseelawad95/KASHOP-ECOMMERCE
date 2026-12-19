@@ -5,6 +5,7 @@ import EthicalFrameworkSection from "./../../Components/EthicalFrameworkSection"
 import NewsletterSection from "./../../Components/NewsletterSection";
 import { useAuthStore } from "./../../Store/useAuthStore";
 import { Alert } from "@mui/material";
+import Brands from './../../Components/Brands/Brands';
 
 export default function Home() {
   const token = useAuthStore((state) => state.token);
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       {token && <Alert severity="success">Welcome Back !</Alert>}
       <Hero />
+      <Brands/>
       <Categories />
       <Products />
       <EthicalFrameworkSection />

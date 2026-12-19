@@ -16,13 +16,11 @@ export default function ProductCard({ product, view = 'grid', forceInWishlist = 
   const isList = view === 'list';
   const { name, image, categoryName } = product;
 
-  // الـ wishlist بترجّع productId، وصفحة المنتجات بترجّع id
   const productId = product.id ?? product.productId;
 
   const inWishlist = useIsInWishlist(productId);
   const isInWishlist = forceInWishlist || inWishlist;
 
-  // لو في finalPrice (بعد الخصم) هو السعر الحالي، والأصلي بينعرض مشطوب
   const hasDiscount =
     product.finalPrice !== undefined && product.finalPrice < product.price;
   const price = product.finalPrice ?? product.price;

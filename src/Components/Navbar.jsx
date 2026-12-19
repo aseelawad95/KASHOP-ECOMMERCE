@@ -238,7 +238,7 @@ export default function Navbar() {
         onClose={closeMenu}
         transformOrigin={{ horizontal: "right", vertical: "top" }}
         anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
-        slotProps={{ paper: { className: "mt-2 min-w-[200px] rounded-xl px-2 py-2" } }}
+        slotProps={{ paper: { className: "bg-page mt-2 min-w-[200px] rounded-xl px-2 py-2" } }}
       >
         <MenuItem component={Link} to="/profile" onClick={closeMenu}>
           <ListItemIcon>

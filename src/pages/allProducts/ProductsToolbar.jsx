@@ -50,7 +50,7 @@ export default function ProductsToolbar({
             value={sort}
             onChange={(e) => onSortChange(e.target.value)}
             disableUnderline
-            className="bg-field text-ink"
+            className="bg-field text-ink p-1"
             sx={SELECT_SX}
             inputProps={{ 'aria-label': 'Sort products' }}
           >

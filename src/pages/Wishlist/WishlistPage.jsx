@@ -1,16 +1,21 @@
-import { Box, Breadcrumbs, CircularProgress, Typography } from "@mui/material";
+import { Box, Breadcrumbs, CircularProgress, Typography ,Button} from "@mui/material";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { Link } from "react-router";
 import useWishlist from "./../../hooks/useWishlist";
 import ProductCard from "./../allProducts/ProductCard";
+import RemoveShoppingCartOutlinedIcon from "@mui/icons-material/RemoveShoppingCartOutlined";
+import useDeleteWishlist from './../../hooks/useDeleteWishlist';
 
 export default function WishlistPage() {
   const { data, isPending, isError, error } = useWishlist();
+  const { mutate: clearWishlist, isPending: isClearing } = useDeleteWishlist();
 
   const products = data?.response?.items ?? [];
 
-  console.log("products", products);
+  const onClear = () => {
+    clearWishlist();
+  };
 
   return (
     <Box component="main" className="pt-20 px-4">
@@ -25,13 +30,24 @@ export default function WishlistPage() {
           <HomeOutlinedIcon sx={{ fontSize: 14 }} />
           Home
         </Link>
-        <Typography className="text-xs font-semibold text-ink">
+         <Typography className="text-xs font-semibold text-ink">
           Wishlist
         </Typography>
+        
       </Breadcrumbs>
 
-      <Typography className="text-2xl font-bold">My Wishlist</Typography>
-
+     
+       <Box className='flex justify-between'>
+         <Typography className="text-2xl font-bold">My Wishlist</Typography>
+         <Button
+        onClick={onClear}
+        disabled={isClearing}
+        startIcon={<RemoveShoppingCartOutlinedIcon fontSize="small" />}
+        className='text-xs font-semibold normal-case text-red-700 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10'
+        >
+             Clear cart
+        </Button>
+       </Box>
       {isPending && (
         <Box className="flex justify-center py-10">
           <CircularProgress />

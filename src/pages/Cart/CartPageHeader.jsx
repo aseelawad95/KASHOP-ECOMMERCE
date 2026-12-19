@@ -10,6 +10,7 @@ export default function CartPageHeader({itemsCount}) {
       justifyContent="space-between"
       className="w-full gap-3 sm:flex-row sm:items-center sm:justify-between"
       >
+        
         <Typography
         variant="h4"
         component="h1"
