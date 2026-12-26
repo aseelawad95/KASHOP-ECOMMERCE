@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Box } from '@mui/material';
 
 const hiddenStyles = {
   up: "translate-y-10",
@@ -32,7 +33,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <div
+    <Box
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
@@ -42,6 +43,6 @@ export default function Reveal({
       } ${className}`}
     >
       {children}
-    </div>
+    </Box>
   );
 }
