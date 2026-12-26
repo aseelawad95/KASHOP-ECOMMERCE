@@ -93,7 +93,7 @@ export default function ProfileLayout() {
 
   return (
     <Box
-    className='pt-15'
+    className='pt-20'
       sx={{
         display: "grid",
         gridTemplateColumns: { xs: "1fr", md: "280px 1fr" },

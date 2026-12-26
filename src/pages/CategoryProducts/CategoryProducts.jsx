@@ -72,7 +72,7 @@ export default function CategoryProducts() {
   return (
     <Box className="mx-auto min-h-[70vh] w-full max-w-7xl px-4 pb-16 pt-24 sm:px-6">
       <PageBreadcrumbs current={categoryName || "Category"} />
-      <Box className="mb-8 flex flex-col gap-4 rounded-2xl bg-[#eef0fb] px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <Box className="mb-8 flex flex-col gap-4 rounded-2xl bg-[#eef0fb] px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <Box>
           <Typography
             variant="h5"
